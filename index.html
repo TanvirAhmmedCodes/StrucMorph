@@ -79,6 +79,8 @@
   <link rel="stylesheet" href="css/premium.css">
   <link rel="stylesheet" href="css/ui2.css">
   <link rel="stylesheet" href="css/graphics.css">
+  <link rel="stylesheet" href="css/board-draw.css">
+  <link rel="stylesheet" href="css/mobile.css">
 </head>
 <body>
   <div class="app-shell">
@@ -104,6 +106,18 @@
           <button type="button" class="nav-btn" data-view="encyclopedia">
             <span class="nav-btn-label"><span class="nav-idx">01</span><span class="nav-text">DSA Encyclopedia</span></span>
             <span class="nav-count">All</span>
+          </button>
+          <button type="button" class="nav-btn" data-view="walkthrough">
+            <span class="nav-btn-label"><span class="nav-idx">DR</span><span class="nav-text">Classroom Dry-Runs</span></span>
+            <span class="nav-count">9</span>
+          </button>
+          <button type="button" class="nav-btn" data-view="studio">
+            <span class="nav-btn-label"><span class="nav-idx">PRO</span><span class="nav-text">Advanced Studio</span></span>
+            <span class="nav-count">5</span>
+          </button>
+          <button type="button" class="nav-btn" data-view="frontier">
+            <span class="nav-btn-label"><span class="nav-idx">LAB</span><span class="nav-text">Pathfinding &amp; Sandbox</span></span>
+            <span class="nav-count">3</span>
           </button>
         </div>
 
@@ -203,6 +217,8 @@
             <strong id="visit-count">1</strong>
           </div>
           <button type="button" class="btn btn-sm hide-sm" data-open-tutorial>Tutorial</button>
+          <button type="button" class="btn btn-sm lang-toggle-btn" id="btn-lang" title="Switch EN / Bangla">বাং</button>
+          <button type="button" class="btn btn-sm" id="btn-draw" title="Board Annotation & Laser Pointer (D)">Draw</button>
           <button type="button" class="btn btn-sm" id="btn-presenter" title="Toggle large projector-friendly classroom view">Presenter</button>
           <button type="button" class="btn btn-sm" id="btn-theme" title="Switch White or Black mode">Black Mode</button>
         </div>
@@ -841,6 +857,184 @@
         </section>
 
 
+        <!-- Classroom Dry-Run Walkthrough Mode -->
+        <section id="view-walkthrough" class="view-section">
+          <div class="section-head">
+            <div>
+              <div class="section-kicker">CLASSROOM TEACHING FLOW // ANALOGY TO COMPLEXITY</div>
+              <h2>Classroom Dry-Run Mode</h2>
+              <p>Step through classic algorithms the way instructors explain them on a whiteboard: real-life analogy, synchronized box-by-box board trace with pseudocode, complexity table, and pros &amp; cons.</p>
+            </div>
+            <button type="button" class="btn btn-primary" id="lec-open-viz">Load in Live Visualizer</button>
+          </div>
+
+          <div class="controls-bar">
+            <div class="field" style="flex:1;min-width:220px;">
+              <label for="lec-topic">Select Walkthrough Topic</label>
+              <select id="lec-topic"></select>
+            </div>
+            <div class="field" style="min-width:190px;">
+              <label for="lec-custom-input">Custom Numbers (Sort Dry-Run)</label>
+              <input type="text" id="lec-custom-input" placeholder="e.g. 42, 17, 8, 99, 23">
+            </div>
+            <button type="button" class="btn" id="lec-custom-run">Generate Trace</button>
+            <button type="button" class="btn" id="lec-prev">&larr; Prev</button>
+            <button type="button" class="btn btn-primary" id="lec-next">Next &rarr;</button>
+            <button type="button" class="btn" id="lec-reset">Reset</button>
+          </div>
+
+          <div class="split-grid" style="grid-template-columns:minmax(0,1.45fr) minmax(260px,0.75fr);align-items:start;">
+            <div id="lec-stage"></div>
+            <div class="card">
+              <h3 style="margin-bottom:8px;">Synchronized Code</h3>
+              <div class="lec-code-tabs" id="lec-code-tabs">
+                <button type="button" class="lec-code-tab active" data-clang="pseudo">Pseudocode</button>
+                <button type="button" class="lec-code-tab" data-clang="cpp">C++</button>
+                <button type="button" class="lec-code-tab" data-clang="java">Java</button>
+                <button type="button" class="lec-code-tab" data-clang="py">Python</button>
+              </div>
+              <div class="pseudo-box" id="lec-pseudo"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Advanced Studio & Dashboard -->
+        <section id="view-studio" class="view-section">
+          <div class="section-head">
+            <div>
+              <div class="section-kicker">CUSTOM LABS // SENSITIVITY // PROGRESS &amp; PRESETS</div>
+              <h2>Advanced Studio &amp; Dashboard</h2>
+              <p>Build custom Huffman Trees and Fractional Knapsack solutions, compare Best/Average/Worst input sensitivity, practice Step Prediction, export a print-ready cheat sheet, and save class presets.</p>
+            </div>
+            <button type="button" class="btn btn-primary" id="adv-cheat-btn">Print Cheat Sheet (PDF)</button>
+          </div>
+
+          <div class="card" style="margin-bottom:14px;">
+            <h3 style="margin-bottom:10px;">Student Progress &amp; Quiz Dashboard</h3>
+            <div id="adv-dash-out"></div>
+          </div>
+
+          <div class="split-grid" style="margin-bottom:14px;">
+            <div class="card">
+              <h3 style="margin-bottom:10px;">What-If Input Sensitivity (Best / Avg / Worst)</h3>
+              <div class="controls-bar" style="margin-bottom:10px;">
+                <select id="adv-wi-alg">
+                  <option value="insertion">Insertion Sort</option>
+                  <option value="bubble">Bubble Sort</option>
+                  <option value="selection">Selection Sort</option>
+                  <option value="merge">Merge Sort</option>
+                  <option value="quick">Quick Sort</option>
+                  <option value="heap">Heap Sort</option>
+                </select>
+                <input type="number" id="adv-wi-size" value="24" min="8" max="80" style="width:76px;">
+                <button type="button" class="btn btn-primary" id="adv-wi-run">Compare</button>
+              </div>
+              <div id="adv-wi-out"></div>
+            </div>
+            <div class="card">
+              <h3 style="margin-bottom:10px;">Active Learning: Step Prediction Challenge</h3>
+              <div id="adv-pred-out"></div>
+            </div>
+          </div>
+
+          <div class="split-grid" style="margin-bottom:14px;">
+            <div class="card">
+              <h3 style="margin-bottom:10px;">Custom Huffman Tree Builder</h3>
+              <div class="controls-bar" style="margin-bottom:10px;">
+                <input type="text" id="adv-huf-input" value="a:45, b:13, c:12, d:16, e:9, f:5" style="flex:1;min-width:180px;">
+                <button type="button" class="btn btn-primary" id="adv-huf-run">Build Tree</button>
+              </div>
+              <div id="adv-huf-out"></div>
+            </div>
+            <div class="card">
+              <h3 style="margin-bottom:10px;">Custom Fractional Knapsack Solver</h3>
+              <div class="controls-bar" style="margin-bottom:10px;">
+                <input type="number" id="adv-kn-cap" value="10" min="1" style="width:72px;" title="Capacity">
+                <input type="text" id="adv-kn-input" value="60:4, 100:5, 120:6, 40:2" style="flex:1;min-width:160px;" title="value:weight">
+                <button type="button" class="btn btn-primary" id="adv-kn-run">Solve</button>
+              </div>
+              <div id="adv-kn-out"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="margin-bottom:10px;">Class Preset Bookmarks (Save &amp; Recall)</h3>
+            <div class="controls-bar" style="margin-bottom:10px;">
+              <input type="text" id="adv-pr-name" placeholder="e.g. Lecture: Quick Sort Demo" style="flex:1;min-width:200px;">
+              <select id="adv-pr-view">
+                <option value="walkthrough">Classroom Dry-Run</option>
+                <option value="sorting">Sorting Visualizer</option>
+                <option value="graphs">Graphs &amp; Max-Flow</option>
+                <option value="studio">Advanced Studio</option>
+                <option value="quiz">Exam Quiz</option>
+              </select>
+              <button type="button" class="btn btn-primary" id="adv-pr-save">Save Preset</button>
+              <button type="button" class="btn" id="adv-pr-export">Export JSON</button>
+            </div>
+            <div id="adv-pr-list"></div>
+          </div>
+        </section>
+
+        <!-- Frontier Lab: 2D Pathfinding, Patterns & Code Sandbox -->
+        <section id="view-frontier" class="view-section">
+          <div class="section-head">
+            <div>
+              <div class="section-kicker">PATHFINDING // CONTEST PATTERNS // CODE SANDBOX</div>
+              <h2>Pathfinding, Patterns &amp; Sandbox</h2>
+              <p>Draw walls on a 2D grid to compare BFS, DFS, Dijkstra, and A*. Practice interview patterns and run your own sorting code safely inside the browser.</p>
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom:14px;">
+            <h3 style="margin-bottom:10px;">2D Grid Pathfinding Lab (Click or Drag to Draw Walls)</h3>
+            <div class="controls-bar" style="margin-bottom:10px;">
+              <select id="pf-alg">
+                <option value="astar">A* Search (Heuristic)</option>
+                <option value="dijkstra">Dijkstra's Algorithm</option>
+                <option value="bfs">BFS (Breadth-First)</option>
+                <option value="dfs">DFS (Depth-First)</option>
+              </select>
+              <button type="button" class="btn btn-primary" id="pf-run">Run Selected</button>
+              <button type="button" class="btn" id="pf-cmp">Compare All 4</button>
+              <button type="button" class="btn" id="pf-clear">Clear Walls</button>
+            </div>
+            <div id="pf-grid" class="pf-grid" aria-label="2D pathfinding grid"></div>
+            <div class="note-box" id="pf-stats" style="margin-top:10px;">Green = Start, Red = Target. Click or drag cells to toggle walls, then run any algorithm.</div>
+          </div>
+
+          <div class="split-grid">
+            <div class="card">
+              <h3 style="margin-bottom:10px;">Interview Pattern Trainer</h3>
+              <div class="controls-bar" style="margin-bottom:10px;">
+                <select id="pat-type">
+                  <option value="window">Sliding Window (Max Sum k)</option>
+                  <option value="twoptr">Two Pointers (Pair Sum)</option>
+                  <option value="mono">Monotonic Stack (Next Greater)</option>
+                </select>
+                <input type="text" id="pat-input" value="2, 1, 5, 1, 3, 2" style="flex:1;min-width:130px;">
+                <input type="number" id="pat-k" value="3" style="width:68px;" title="k or Target">
+                <button type="button" class="btn btn-primary" id="pat-run">Trace</button>
+              </div>
+              <div id="pat-out"></div>
+            </div>
+
+            <div class="card">
+              <h3 style="margin-bottom:10px;">Custom Algorithm Code Sandbox</h3>
+              <div class="controls-bar" style="margin-bottom:8px;">
+                <input type="text" id="sb-input" value="42, 18, 75, 11, 56, 29, 63, 7" style="flex:1;min-width:140px;">
+                <button type="button" class="btn btn-primary" id="sb-run">Run Code</button>
+              </div>
+              <textarea id="sb-code" rows="6" style="width:100%;font-family:var(--font-mono);font-size:0.8rem;padding:10px;border-radius:8px;border:1px solid var(--border-strong);background:var(--bg-subtle);color:var(--text);margin-bottom:10px;">for (let i = 0; i < arr.length; i++) {
+  for (let j = 0; j < arr.length - 1 - i; j++) {
+    if (compare(j, j + 1) > 0) swap(j, j + 1);
+  }
+}</textarea>
+              <div id="sb-bars" class="sandbox-bars"></div>
+              <div class="note-box" id="sb-stat" style="margin-top:8px;">Use <code>arr</code>, <code>compare(i, j)</code>, and <code>swap(i, j)</code> to animate your own sort.</div>
+            </div>
+          </div>
+        </section>
+
         <!-- 14. About & Developer -->
         <section id="view-about" class="view-section">
           <div class="section-head">
@@ -967,6 +1161,7 @@
   <script defer src="js/core/shortcuts.js"></script>
   <script defer src="js/core/progress.js"></script>
   <script defer src="js/core/theme.js"></script>
+  <script defer src="js/core/i18n.js"></script>
   <script defer src="js/core/visit-counter.js"></script>
   <script defer src="js/core/pseudocode.js"></script>
   <script defer src="js/core/player.js"></script>
@@ -1019,6 +1214,11 @@
   <script defer src="js/modules/tutorial-modal.js"></script>
   <script defer src="js/modules/command-palette.js"></script>
   <script defer src="js/modules/hero-canvas.js"></script>
+  <script defer src="js/modules/board-draw.js"></script>
+  <script defer src="js/modules/lecture-diagrams.js"></script>
+  <script defer src="js/modules/lecture-mode.js"></script>
+  <script defer src="js/modules/advanced-studio.js"></script>
+  <script defer src="js/modules/frontier-lab.js"></script>
 
   <!-- Application Bootstrap -->
   <script defer src="js/app.js"></script>

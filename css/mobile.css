@@ -1,0 +1,142 @@
+/* Mobile-Friendly Responsive Polish & 2D Grid Pathfinding Styles */
+.pf-grid {
+  display: grid;
+  grid-template-columns: repeat(22, minmax(0, 1fr));
+  gap: 2px;
+  background: var(--border);
+  padding: 3px;
+  border-radius: 10px;
+  user-select: none;
+  touch-action: none;
+  max-width: 100%;
+}
+.pf-cell {
+  aspect-ratio: 1 / 1;
+  background: var(--surface);
+  border-radius: 3px;
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+.pf-cell.wall { background: #334155; }
+.pf-cell.start { background: #22c55e; }
+.pf-cell.end { background: #ef4444; }
+.pf-cell.visited { background: rgba(56, 189, 248, 0.45); }
+.pf-cell.path { background: #f59e0b; }
+
+.sandbox-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 150px;
+  padding: 12px 10px 6px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-subtle);
+}
+.sandbox-bar {
+  flex: 1;
+  background: var(--accent);
+  border-radius: 4px 4px 0 0;
+  min-width: 8px;
+  transition: height 0.12s ease, background 0.12s ease;
+  position: relative;
+}
+.sandbox-bar.cmp { background: #f59e0b; }
+.sandbox-bar.swp { background: #ef4444; }
+
+/* Responsive Layout Fixes for Phones & Tablets */
+@media (max-width: 960px) {
+  .split-grid,
+  .grid-3,
+  .hero-split {
+    grid-template-columns: 1fr !important;
+  }
+  .topbar-nav {
+    display: none !important;
+  }
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 640px) {
+  html, body {
+    overflow-x: hidden;
+  }
+  .content {
+    padding: 12px !important;
+  }
+  .topbar {
+    padding: 8px 10px !important;
+    gap: 6px !important;
+    flex-wrap: wrap;
+  }
+  .topbar-title {
+    font-size: 0.95rem !important;
+    max-width: 160px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .topbar-right {
+    gap: 5px !important;
+    flex-wrap: wrap;
+  }
+  .visit-badge,
+  #btn-draw {
+    display: none !important;
+  }
+  .controls-bar {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+  .controls-bar .field,
+  .controls-bar select,
+  .controls-bar input,
+  .controls-bar .btn {
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 40px;
+  }
+  .hero-heading {
+    font-size: 1.55rem !important;
+    line-height: 1.2 !important;
+  }
+  .hero-actions {
+    flex-direction: column;
+  }
+  .hero-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  .footer-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .card {
+    padding: 12px !important;
+  }
+  .table-wrap,
+  .svg-stage,
+  .pseudo-box {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    max-width: 100%;
+  }
+  .section-head {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+  }
+  .pf-grid {
+    grid-template-columns: repeat(22, minmax(11px, 1fr));
+    overflow-x: auto;
+  }
+  .draw-toolbar {
+    bottom: 10px;
+    padding: 6px 8px;
+    gap: 4px;
+  }
+}

@@ -5,145 +5,106 @@
 - **Live Demo:** https://tanvirahmmedcodes.github.io/StrucMorph/
 - **GitHub Repository:** https://github.com/TanvirAhmmedCodes/StrucMorph
 
-StrucMorph is a modular, classroom-ready web studio for visualizing, teaching, and testing core Data Structures and Algorithms right in the browser. It runs with zero build steps, supports custom user inputs across labs, and works seamlessly whether opened directly from disk (`file://`) or hosted on GitHub Pages, Netlify, or Vercel.
+StrucMorph is a modular, classroom-ready, offline-capable web studio for learning, teaching, visualizing, and benchmarking Data Structures and Algorithms right in the browser. It runs with zero build steps, supports custom user inputs across labs, works on both desktop and mobile screens, and can be installed as an offline PWA or opened directly from disk (`file://`).
 
-## Highlights
+## Key Highlights
 
-- **Light-First Editorial Design + Graphite Dark Mode**: Clean, high-contrast typography engineered for readability on laptops and classroom projectors.
-- **Presenter Mode**: Enlarged projector-friendly layout toggle for faculty lectures and lab demonstrations.
-- **75 Organized Files**: Clean separation between design tokens, stylesheets, core runtime, datasets, pure algorithm engines, view controllers, assets, and documentation.
-- **Full `file://` Compatibility**: Uses ordered classic `<script defer>` tags attached to `window.StrucMorph` so every button works immediately on double-click without CORS errors.
-- **Custom Input Everywhere**: Test sorting arrays, data structure values, DP weights/values, strings, and Dhaka road events live.
-- **Dhaka Smart City Simulator**: Interactive shortest-path routing across 22 Dhaka intersections and 28 road segments with live traffic jam and road closure controls.
-- **Persistent Visit Counter**: Local session tracking with optional global counter sync.
-- **SEO & Google Indexing Ready**: Includes `robots.txt`, `sitemap.xml`, `site.webmanifest`, Open Graph tags, Twitter Card metadata, and JSON-LD `WebApplication` schema.
+- **Dual High-Contrast Themes**: Crisp White Mode and layered Black Mode engineered for readability on laptops, phones, and classroom projectors.
+- **Classroom Dry-Run Mode (`DR`)**: 9 guided whiteboard-style walkthroughs following the **Analogy -> Step Board + Synchronized Code -> Complexity -> Pros & Cons** flow (Insertion Sort, Merge Sort, Quick Sort, Heap Sort, Time Complexity, Solving Recurrences, Greedy Activity Selection, Fractional Knapsack & Huffman Code, Ford-Fulkerson Max-Flow).
+- **Deep Visual Diagrams**: Live Merge Sort recursion stack, interactive click-to-inspect **Binary Heap Tree** (`Parent`, `2i`, `2i+1`), **Huffman Tree** (`0/1` edge labels & bit savings), and side-by-side **Ford-Fulkerson** Flow Network `G` and Residual Graph `G_f`.
+- **Custom Dry-Run Generator**: Type your own numbers to generate whiteboard step-by-step traces for Insertion, Merge, Quick, and Heap Sort.
+- **Synchronized Code Tabs**: Toggle between `Pseudocode`, `C++`, `Java`, and `Python` with active line highlighting synced to every step.
+- **EN / বাংলা Explanation Toggle**: Switch analogies, step explanations, and key labels between English and Bangla (`localStorage` persisted).
+- **Presenter Mode & Board Draw Overlay**: Distraction-free full-screen projection with an annotation toolbar (`Draw` button or shortcut `D`) featuring Pen colors, Highlighter, fading Laser Pointer, Undo, and Clear.
+- **Advanced Studio & Dashboard (`PRO`)**: Custom Huffman Tree Builder, Custom Fractional Knapsack Solver, **What-If Input Sensitivity** (Already Sorted vs Random vs Reverse Sorted), **Step Prediction Challenge** with Streak Counter, Student Progress & Weak Topic Dashboard, **Print-Ready Complexity Cheat Sheet (PDF)**, and Class Preset Bookmarks (`Save & Recall` + JSON export).
+- **Pathfinding, Patterns & Code Sandbox (`LAB`)**: Interactive 2D Grid Pathfinding (`A*`, `Dijkstra`, `BFS`, `DFS` with click/drag walls + **Compare All 4**), Interview Pattern Trainer (`Sliding Window`, `Two Pointers`, `Monotonic Stack`), and safe in-browser Custom JS Sorting Sandbox (`arr`, `compare(i, j)`, `swap(i, j)`).
+- **Exam & Practice Quiz**: 5 or 10 question sessions, countdown timer, optional negative marking (`-0.25`), and Weak Topic Scorecard persisted to the dashboard.
+- **Dhaka Smart City Simulator**: Shortest-path routing across 22 Dhaka intersections and 28 road segments with live traffic jam and road closure controls.
+- **Installable Offline PWA & Mobile-Friendly**: Includes `sw.js`, `site.webmanifest`, and dedicated responsive CSS (`css/mobile.css`) for smooth PC and Android use.
 
 ## Modules Included
 
-1. **Welcome Hub & Interactive Tutorial**
-2. **World DSA Encyclopedia** (64 searchable topics with difficulty filter, breadcrumbs, complexity table, common mistakes, copyable C++/Java/Python code, recently explored & related links)
-3. **Sorting Studio** (Bubble, Selection, Insertion, Shell, Merge, Quick Lomuto, Quick Random, Heap, Counting, Radix LSD)
-4. **Data Structures Studio** (Dynamic Array, Stack, Queue, Singly Linked List, BST, AVL Tree, Min-Heap, Hash Table, Disjoint Set / Union-Find, Trie)
-5. **Graph & Max-Flow Studio** (BFS, DFS, Dijkstra, Bellman-Ford, Kruskal, Prim, Edmonds-Karp)
-6. **DP, Greedy & Math Lab** (0/1 Knapsack, LCS, Rod Cutting, Activity Selection, Fractional Knapsack, Kadane's Algorithm, Sieve of Eratosthenes)
-7. **Searching, KMP & N-Queens**
-8. **Recurrences & Growth Chart** (Master Theorem solver, recursion tree preview, asymptotic canvas chart)
-9. **Head-to-Head Algorithm Race**
-10. **Benchmark & Stress Lab** (with CSV export)
-11. **Dhaka Smart City Simulator**
-12. **Predict-the-Next-Step Quiz**
+1. **Welcome Hub & Interactive Tutorial** (with live sorting hero preview)
+2. **DSA Encyclopedia** (64 searchable topics with difficulty filter, complexity table, common mistakes, copyable C++/Java/Python code, and progress tracking)
+3. **Classroom Dry-Run Mode** (9 guided walkthroughs + custom input generator + deep SVG diagrams)
+4. **Data Structures Studio** (Linear: Stack, Queue, Linked List; Trees: BST, AVL, Heap; Hash, Trie, LRU Cache, DSU)
+5. **Sorting Studio** (10 algorithms with Live Variable Watch, Web Audio tones, and shareable URL state)
+6. **Graph & Max-Flow Studio** (BFS, DFS, Dijkstra, Bellman-Ford, Kruskal, Prim, Edmonds-Karp + click-to-draw Custom Graph Builder + SVG export)
+7. **DP, Greedy & Math Lab** (0/1 Knapsack, LCS, Rod Cutting, Coin Change, LIS, Activity Selection, Fractional Knapsack, Kadane's, Sieve of Eratosthenes)
+8. **Searching, KMP & N-Queens** (Binary Search, Jump Search, Rabin-Karp, KMP, N-Queens)
+9. **Recurrences & Growth Chart** (Master Theorem solver, recursion tree preview, asymptotic canvas chart)
+10. **3-Way Algorithm Race** (side-by-side comparison across Lane A, B, and C)
+11. **Benchmark & Stress Lab** (live timing telemetry + CSV export)
+12. **Dhaka Smart City Simulator** (22 intersections, 28 road segments, click-to-route & SVG export)
+13. **Advanced Studio & Dashboard** (`PRO`)
+14. **Pathfinding, Patterns & Code Sandbox** (`LAB`)
+15. **Exam Quiz Mode** (timer, negative marking, weak topic scorecard)
+16. **Global Command Palette (`Ctrl+K` / `Cmd+K`)** & keyboard shortcuts (`Space`, `Left/Right`, `R`, `P`, `D`, `T`, `Esc`)
 
 ## Project Structure
 
 ```text
 StrucMorph/
 |-- index.html
+|-- sw.js
+|-- site.webmanifest
 |-- package.json
 |-- robots.txt
 |-- sitemap.xml
-|-- site.webmanifest
 |-- LICENSE
-|-- .gitignore
-|-- .env.example
 |-- README.md
-|-- assets/
-|   |-- favicon.svg
-|   |-- logo.svg
-|-- css/
-|   |-- tokens.css
-|   |-- base.css
-|   |-- layout.css
-|   |-- components.css
-|   |-- visualizers.css
-|   |-- presenter.css
-|   |-- premium.css
-|   |-- ui2.css
-|   |-- graphics.css
-|-- data/
-|   |-- catalog/
-|   |   |-- linear-and-trees.js
-|   |   |-- sorting-and-search.js
-|   |   |-- graphs-dp-math.js
-|   |   |-- advanced-algorithms.js
-|   |-- graphs/
-|   |   |-- presets.js
-|   |   |-- dhaka-network.js
-|   |-- quizzes/
-|       |-- question-bank.js
-|-- js/
-|   |-- app.js
-|   |-- core/
-|   |   |-- namespace.js
-|   |   |-- router.js
-|   |   |-- shortcuts.js
-|   |   |-- progress.js
-|   |   |-- theme.js
-|   |   |-- visit-counter.js
-|   |   |-- pseudocode.js
-|   |   |-- player.js
-|   |-- algorithms/
-|   |   |-- sorting/
-|   |   |-- structures/
-|   |   |-- graphs/
-|   |   |-- dp/
-|   |   |-- greedy/
-|   |   |-- dc-math/
-|   |   |-- search-strings/
-|   |-- modules/
-|       |-- sorting-view.js
-|       |-- structures-view.js
-|       |-- graphs-view.js
-|       |-- graph-builder.js
-|       |-- dp-greedy-view.js
-|       |-- strings-view.js
-|       |-- recurrence-view.js
-|       |-- race-view.js
-|       |-- benchmark-view.js
-|       |-- smart-city-view.js
-|       |-- quiz-view.js
-|       |-- encyclopedia-view.js
-|       |-- tutorial-modal.js
-|       |-- command-palette.js
-|       |-- hero-canvas.js
-|-- docs/
-    |-- ARCHITECTURE.md
-    |-- CONTRIBUTING.md
-    |-- DEPLOYMENT.md
+|-- .gitignore
+|-- assets/               # Brand logo & favicon SVGs
+|-- css/                  # Design tokens, base, layout, visualizers, presenter, board-draw, mobile
+|-- data/                 # Graph presets, Dhaka network, 64-topic catalog, quiz generator
+`-- js/
+    |-- core/             # Namespace, router, theme, i18n, shortcuts, progress, player, pseudocode
+    |-- algorithms/       # Sorting, structures, graphs, DP, greedy, math, strings, search
+    |-- modules/          # View controllers, dry-run diagrams, board draw, studio, frontier lab
+    `-- app.js            # Safe bootstrap & Service Worker registration
 ```
 
-## Running Locally
+## Quick Start
 
-### Option 1: Direct Open (No Server Required)
-Extract the archive and double-click `index.html` in any modern browser. All interactive controls work offline immediately.
+### Option 1: Open Offline (Zero Setup)
+Download or clone the repository and double-click `index.html`. Every module uses ordered classic `<script defer>` tags attached to `window.StrucMorph` for full `file://` compatibility.
 
-### Option 2: Local HTTP Server
+### Option 2: Local Dev Server (with PWA Service Worker)
 ```bash
 git clone https://github.com/TanvirAhmmedCodes/StrucMorph.git
 cd StrucMorph
-npm start
-# or
-python3 -m http.server 8080
+npx serve .
+# or with Python:
+python3 -m http.server 8000
 ```
-Then open `http://localhost:8080`.
 
-## Deployment & Google Indexing
+### Option 3: Deploy to GitHub Pages
+1. Push this repository to [TanvirAhmmedCodes/StrucMorph](https://github.com/TanvirAhmmedCodes/StrucMorph).
+2. Go to **Settings -> Pages**.
+3. Under **Build and deployment**, select **Deploy from a branch**, choose `main` and `/ (root)`, then click **Save**.
+4. Your site will be live at `https://tanvirahmmedcodes.github.io/StrucMorph/` with offline PWA install support enabled automatically.
 
-- **GitHub Pages Live URL:** https://tanvirahmmedcodes.github.io/StrucMorph/
-- **Repository:** https://github.com/TanvirAhmmedCodes/StrucMorph
+## Keyboard Shortcuts
 
-1. Push the repository to `TanvirAhmmedCodes/StrucMorph` on GitHub.
-2. Enable **GitHub Pages** from `Settings -> Pages -> Branch: main / root`.
-3. `index.html`, `sitemap.xml`, and `robots.txt` are pre-configured for `https://tanvirahmmedcodes.github.io/StrucMorph/`.
-4. Verify your property in **Google Search Console** and submit `https://tanvirahmmedcodes.github.io/StrucMorph/sitemap.xml`.
+| Shortcut | Action |
+| --- | --- |
+| `Ctrl+K` / `Cmd+K` | Open global command palette |
+| `D` | Toggle Board Annotation & Laser Pointer |
+| `P` | Toggle Classroom Presenter Mode |
+| `T` | Toggle White / Black Mode |
+| `Space` | Play / Pause active visualizer |
+| `Arrow Left / Right` | Step backward / forward |
+| `R` | Reset current visualization |
+| `Esc` | Exit modal, Presenter Mode, or Drawing overlay |
 
-See `docs/DEPLOYMENT.md` for detailed hosting notes.
+## Author
 
-## Credits
-
-© 2026 MD Tanvir Ahmmed · TANVIR. All rights reserved.
-BUBT CSE · Dhaka
-[GitHub](https://github.com/TanvirAhmmedCodes) · [Portfolio](https://tanvirahmmedcodes.vercel.app/)
+**MD Tanvir Ahmmed**  
+Department of Computer Science and Engineering  
+Bangladesh University of Business & Technology (BUBT)  
+GitHub: [https://github.com/TanvirAhmmedCodes](https://github.com/TanvirAhmmedCodes)  
+Portfolio: [https://tanvirahmmedcodes.vercel.app/](https://tanvirahmmedcodes.vercel.app/)
 
 ## License
 
-Released under the MIT License. See `LICENSE` for details.
+MIT License. Copyright (c) 2026 MD Tanvir Ahmmed · TANVIR. All rights reserved.

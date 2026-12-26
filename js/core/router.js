@@ -12,6 +12,9 @@
     race: "Head-to-Head Algorithm Race",
     benchmark: "Benchmark & Stress Lab",
     "smart-city": "Dhaka Smart City Simulator",
+    walkthrough: "Classroom Dry-Run Mode",
+    studio: "Advanced Studio & Dashboard",
+    frontier: "Pathfinding, Patterns & Sandbox",
     quiz: "Predict-the-Next-Step Quiz",
     about: "About StrucMorph"
   };
