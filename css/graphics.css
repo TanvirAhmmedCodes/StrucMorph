@@ -1,0 +1,106 @@
+/* StrucMorph Graphics & Visual Depth Layer */
+
+/* Subtle ambient radial highlight on the hero canvas */
+.hero-panel.hero-split {
+  background-color: var(--surface);
+  background-image:
+    radial-gradient(650px circle at 85% 20%, var(--accent-soft), transparent 62%),
+    radial-gradient(500px circle at 10% 90%, var(--accent-secondary-soft), transparent 60%),
+    radial-gradient(var(--border) 1px, transparent 1px);
+  background-size: auto, auto, 22px 22px;
+}
+
+/* Lab Preview Mini SVG Graphics on Welcome Cards */
+.lab-graphic {
+  width: 100%;
+  height: 74px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  margin-bottom: 4px;
+}
+.lab-graphic svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Subtle top accent bar on active visualizer cards */
+.viz-elevated {
+  position: relative;
+  overflow: hidden;
+}
+.viz-elevated::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-secondary), var(--accent-alt));
+  opacity: 0.8;
+}
+
+/* Floating Quick Shortcuts Hint Bar */
+.shortcut-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 2px 7px;
+  border-radius: 4px;
+}
+.shortcut-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 10px;
+}
+
+/* Better hover glow for primary visualization cards */
+.module-card {
+  position: relative;
+}
+.module-card:hover .lab-graphic {
+  border-color: var(--accent-border);
+}
+
+/* Smooth bar highlight pulse */
+.bar-rect.swp {
+  box-shadow: 0 0 0 2px var(--danger);
+}
+.bar-rect.cmp {
+  box-shadow: 0 0 0 2px var(--warn);
+}
+
+/* Sound FX active button indicator */
+.btn-sound.is-on {
+  background: var(--green-soft);
+  border-color: var(--green);
+  color: var(--green);
+}
+
+/* Smooth modal entrance */
+.modal-backdrop.open .modal-dialog {
+  animation: smModalPop 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes smModalPop {
+  from { opacity: 0; transform: scale(0.96) translateY(8px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* Mobile polish */
+@media (max-width: 720px) {
+  .presenter-banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

@@ -1,0 +1,133 @@
+/* True Full-Screen Faculty / Classroom Presenter Mode */
+body.presenter-mode {
+  font-size: 18px;
+  overflow-x: hidden;
+}
+
+/* Hide distracting chrome so projector gets 100% canvas width */
+body.presenter-mode .sidebar,
+body.presenter-mode .mega-footer,
+body.presenter-mode .topbar-nav,
+body.presenter-mode .visit-badge,
+body.presenter-mode .search-trigger,
+body.presenter-mode .topbar-kicker {
+  display: none !important;
+}
+
+body.presenter-mode .topbar {
+  height: 54px;
+  padding: 0 28px;
+  border-bottom: 2px solid var(--accent);
+  background: var(--surface);
+}
+
+body.presenter-mode .topbar-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+/* Full-width content canvas */
+body.presenter-mode .content {
+  max-width: 100% !important;
+  width: 100%;
+  padding: 20px 32px 36px;
+}
+
+/* Presenter live indicator banner */
+.presenter-banner {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 18px;
+  margin-bottom: 16px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+body.presenter-mode .presenter-banner {
+  display: flex;
+}
+.presenter-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #dc2626;
+  margin-right: 8px;
+  animation: smPulse 1.4s ease-in-out infinite;
+}
+@keyframes smPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.85); }
+}
+
+/* Dramatically enlarged visualization stages for back-row legibility */
+body.presenter-mode .bars-stage {
+  height: 410px !important;
+  gap: 9px;
+  padding: 28px 22px 38px;
+  border-width: 2px;
+}
+body.presenter-mode .bar-rect {
+  font-size: 0.98rem !important;
+  font-weight: 800;
+  border-radius: 6px 6px 2px 2px;
+}
+body.presenter-mode .bar-idx {
+  font-size: 0.85rem;
+  bottom: -26px;
+}
+body.presenter-mode .svg-stage {
+  min-height: 460px !important;
+  border-width: 2px;
+}
+body.presenter-mode .pseudo-box {
+  font-size: 1.08rem !important;
+  line-height: 1.85;
+  padding: 14px 0;
+}
+body.presenter-mode .pseudo-line.active {
+  border-left-width: 5px;
+}
+body.presenter-mode .note-box {
+  font-size: 1.15rem !important;
+  padding: 16px 20px;
+  border-left-width: 5px;
+}
+body.presenter-mode .playback-bar {
+  padding: 14px 16px;
+  gap: 10px;
+}
+body.presenter-mode .playback-bar .btn {
+  padding: 10px 16px;
+  font-size: 0.95rem;
+}
+body.presenter-mode .card-title,
+body.presenter-mode h3 {
+  font-size: 1.3rem !important;
+}
+body.presenter-mode .section-head h2 {
+  font-size: 2.1rem;
+}
+body.presenter-mode .split-grid {
+  grid-template-columns: minmax(0, 1.45fr) minmax(360px, 1fr);
+  gap: 22px;
+}
+body.presenter-mode .metric {
+  font-size: 0.96rem;
+  padding: 8px 14px;
+}
+body.presenter-mode table.data-table {
+  font-size: 0.98rem;
+}
+body.presenter-mode .btn-presenter-active {
+  background: #dc2626 !important;
+  border-color: #dc2626 !important;
+  color: #ffffff !important;
+}

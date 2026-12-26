@@ -1,0 +1,119 @@
+/* StrucMorph UI/UX 2.0 Enhancements: Collapsible Sidebar, Hero Synced Code Preview & Layered Depth */
+.sidebar {
+  background: var(--sidebar-bg);
+}
+
+.icon-svg {
+  width: 15px;
+  height: 15px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+.collapse-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+  color: var(--text-secondary);
+  cursor: pointer;
+  margin-left: auto;
+  transition: border-color 0.14s ease, color 0.14s ease;
+}
+.collapse-btn:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+/* Desktop Collapsible Sidebar State */
+@media (min-width: 841px) {
+  body.sidebar-collapsed {
+    --sidebar-w: 72px;
+  }
+  body.sidebar-collapsed .brand > div,
+  body.sidebar-collapsed .nav-section-title,
+  body.sidebar-collapsed .nav-btn .nav-text,
+  body.sidebar-collapsed .nav-count,
+  body.sidebar-collapsed .sidebar-foot {
+    display: none;
+  }
+  body.sidebar-collapsed .brand {
+    flex-direction: column;
+    gap: 8px;
+    padding: 4px 0 12px;
+  }
+  body.sidebar-collapsed .collapse-btn {
+    margin-left: 0;
+  }
+  body.sidebar-collapsed .nav-btn {
+    justify-content: center;
+    padding: 10px 6px;
+  }
+}
+
+/* Synchronized Hero Mini Code Console */
+.hero-mini-code {
+  margin-top: 10px;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px 0;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.55;
+}
+.hero-code-line {
+  display: flex;
+  gap: 8px;
+  padding: 1px 10px;
+  color: var(--code-muted);
+  white-space: pre;
+}
+.hero-code-line.active {
+  background: var(--code-active);
+  color: #f8fafc;
+  border-left: 2.5px solid var(--accent);
+  padding-left: 7.5px;
+  font-weight: 600;
+}
+
+/* Layered Card Depth */
+.card, .hero-panel, .kpi-box, .module-card {
+  border-color: var(--border);
+}
+.hero-panel {
+  box-shadow: var(--shadow-md);
+}
+.hero-kicker {
+  background: var(--accent-secondary-soft);
+  border-color: var(--accent-secondary);
+  color: var(--accent-secondary);
+}
+.nav-btn.active {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+.nav-btn.active .nav-idx {
+  color: var(--accent);
+}
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+body.dark-theme .btn-primary {
+  color: #090b10;
+}
+.btn-primary:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
