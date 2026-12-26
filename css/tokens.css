@@ -1,0 +1,136 @@
+/* StrucMorph UI/UX 2.0 Design Tokens: Layered Light & Deep Slate/Navy Dark Modes */
+:root {
+  /* Light Mode - Intentionally crafted soft studio canvas */
+  --bg: #f8fafc;
+  --bg-subtle: #f1f5f9;
+  --sidebar-bg: #ffffff;
+  --surface: #ffffff;
+  --surface-alt: #f1f5f9;
+  --topbar-bg: rgba(255, 255, 255, 0.86);
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+
+  --text: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --inverse-bg: #0f172a;
+  --inverse-text: #f8fafc;
+
+  /* Refined Dual Accents */
+  --accent: #0284c7;
+  --accent-hover: #0369a1;
+  --accent-soft: #e0f2fe;
+  --accent-border: #7dd3fc;
+  --accent-secondary: #4f46e5;
+  --accent-secondary-soft: #eef2ff;
+  --accent-alt: #059669;
+
+  --green: #047857;
+  --green-soft: #d1fae5;
+  --green-border: #6ee7b7;
+
+  --amber: #b45309;
+  --amber-soft: #fef3c7;
+  --amber-border: #fcd34d;
+  --warn: #d97706;
+
+  --red: #b91c1c;
+  --red-soft: #fee2e2;
+  --red-border: #fca5a5;
+  --danger: #dc2626;
+
+  /* IDE Code Console */
+  --code-bg: #0f172a;
+  --code-text: #e2e8f0;
+  --code-muted: #94a3b8;
+  --code-active: rgba(56, 189, 248, 0.22);
+
+  /* Algorithm Bar Colors */
+  --bar-default: #0284c7;
+  --bar-default-text: #ffffff;
+  --bar-cmp: #d97706;
+  --bar-cmp-text: #ffffff;
+  --bar-swp: #dc2626;
+  --bar-swp-text: #ffffff;
+  --bar-piv: #4f46e5;
+  --bar-piv-text: #ffffff;
+  --bar-srt: #059669;
+  --bar-srt-text: #ffffff;
+
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 24px 52px rgba(15, 23, 42, 0.16);
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  --sidebar-w: 272px;
+  --topbar-h: 62px;
+
+  --font-display: "Space Grotesk", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+body.dark-theme {
+  /* Dark Mode - Layered Deep Slate / Navy (never flat pure black) */
+  --bg: #090b10;
+  --bg-subtle: #151b26;
+  --sidebar-bg: #0c0f16;
+  --surface: #10141d;
+  --surface-alt: #151b26;
+  --topbar-bg: rgba(9, 11, 16, 0.86);
+  --border: #252d3a;
+  --border-strong: #334155;
+
+  --text: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --inverse-bg: #f1f5f9;
+  --inverse-text: #090b10;
+
+  /* Refined Dual Accents */
+  --accent: #38bdf8;
+  --accent-hover: #7dd3fc;
+  --accent-soft: rgba(56, 189, 248, 0.13);
+  --accent-border: rgba(56, 189, 248, 0.36);
+  --accent-secondary: #818cf8;
+  --accent-secondary-soft: rgba(129, 140, 248, 0.14);
+  --accent-alt: #34d399;
+
+  --green: #34d399;
+  --green-soft: rgba(52, 211, 153, 0.13);
+  --green-border: rgba(52, 211, 153, 0.36);
+
+  --amber: #fbbf24;
+  --amber-soft: rgba(251, 191, 36, 0.13);
+  --amber-border: rgba(251, 191, 36, 0.36);
+  --warn: #fbbf24;
+
+  --red: #f87171;
+  --red-soft: rgba(248, 113, 113, 0.13);
+  --red-border: rgba(248, 113, 113, 0.36);
+  --danger: #f87171;
+
+  --code-bg: #0b0e14;
+  --code-text: #e2e8f0;
+  --code-muted: #94a3b8;
+  --code-active: rgba(56, 189, 248, 0.22);
+
+  /* High-legibility bars on layered dark surfaces */
+  --bar-default: #38bdf8;
+  --bar-default-text: #090b10;
+  --bar-cmp: #fbbf24;
+  --bar-cmp-text: #090b10;
+  --bar-swp: #f87171;
+  --bar-swp-text: #090b10;
+  --bar-piv: #818cf8;
+  --bar-piv-text: #090b10;
+  --bar-srt: #34d399;
+  --bar-srt-text: #090b10;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.32);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.42);
+  --shadow-lg: 0 26px 56px rgba(0, 0, 0, 0.65);
+}
