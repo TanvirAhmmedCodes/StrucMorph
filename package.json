@@ -1,0 +1,27 @@
+{
+  "name": "strucmorph",
+  "version": "2.0.0",
+  "description": "Modular Data Structures and Algorithms visual lab for classroom teaching and interactive complexity analysis.",
+  "author": "MD Tanvir Ahmmed (CSE Department, Bangladesh University of Business & Technology)",
+  "license": "MIT",
+  "homepage": "https://tanvirahmmedcodes.github.io/StrucMorph/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TanvirAhmmedCodes/StrucMorph.git"
+  },
+  "bugs": {
+    "url": "https://github.com/TanvirAhmmedCodes/StrucMorph/issues"
+  },
+  "scripts": {
+    "start": "npx --yes serve .",
+    "dev": "python3 -m http.server 8080"
+  },
+  "keywords": [
+    "dsa",
+    "algorithms",
+    "data-structures",
+    "visualizer",
+    "education",
+    "bubt"
+  ]
+}

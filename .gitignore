@@ -1,0 +1,56 @@
+# OS files
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini
+
+# Editors
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+*~
+
+# Node / Build
+node_modules/
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+dist/
+build/
+.cache/
+.vercel/
+.netlify/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Compiled binaries
+*.o
+*.obj
+*.exe
+*.out
+*.app
+*.so
+*.dll
+
+# Secrets & env
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Logs & generated exports
+logs/
+*.log
+tmp/
+temp/
+output/*.csv
+output/*.html
+!output/.gitkeep
