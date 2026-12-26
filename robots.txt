@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tanvirahmmedcodes.github.io/StrucMorph/sitemap.xml
