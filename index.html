@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StrucMorph - Interactive Data Structures &amp; Algorithms Studio</title>
+  <meta name="description" content="StrucMorph is a visual Data Structures and Algorithms teaching and learning studio with custom input testing, step-by-step pseudocode tracing, Dhaka Smart City routing, complexity charts, benchmarks, and classroom Presenter Mode.">
+  <meta name="keywords" content="StrucMorph, DSA visualizer, algorithms studio, data structures, sorting visualizer, graph visualizer, Dijkstra, Bellman-Ford, Kruskal, Prim, Edmonds-Karp, dynamic programming, BUBT, MD Tanvir Ahmmed">
+  <meta name="author" content="MD Tanvir Ahmmed">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://tanvirahmmedcodes.github.io/StrucMorph/">
+  <meta name="theme-color" content="#090b10">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tanvirahmmedcodes.github.io/StrucMorph/">
+  <meta property="og:title" content="StrucMorph - Interactive DSA Studio">
+  <meta property="og:description" content="Explore sorting, data structures, graphs, max-flow, DP, greedy, string matching, recurrences, benchmarks, and Dhaka Smart City routing with custom inputs.">
+  <meta property="og:image" content="https://tanvirahmmedcodes.github.io/StrucMorph/assets/logo.svg">
+  <meta property="og:site_name" content="StrucMorph">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://tanvirahmmedcodes.github.io/StrucMorph/">
+  <meta name="twitter:title" content="StrucMorph - Interactive DSA Studio">
+  <meta name="twitter:description" content="A modular, classroom-ready Data Structures and Algorithms visualization platform built by MD Tanvir Ahmmed, CSE Department, BUBT.">
+  <meta name="twitter:image" content="https://tanvirahmmedcodes.github.io/StrucMorph/assets/logo.svg">
+
+  <!-- Icons & Manifest -->
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/logo.svg">
+  <link rel="manifest" href="site.webmanifest">
+
+  <!-- Structured Data for Google Indexing -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "StrucMorph",
+    "url": "https://tanvirahmmedcodes.github.io/StrucMorph/",
+    "sameAs": "https://github.com/TanvirAhmmedCodes/StrucMorph",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Any",
+    "description": "Interactive visual Data Structures and Algorithms studio featuring step-by-step playback, custom input testing, pseudocode sync, algorithm races, benchmarking, and Dhaka Smart City road simulation.",
+    "author": {
+      "@type": "Person",
+      "name": "MD Tanvir Ahmmed",
+      "url": "https://tanvirahmmedcodes.vercel.app/",
+      "sameAs": [
+        "https://github.com/TanvirAhmmedCodes",
+        "https://tanvirahmmedcodes.vercel.app/"
+      ],
+      "affiliation": {
+        "@type": "CollegeOrUniversity",
+        "name": "Bangladesh University of Business & Technology (BUBT)",
+        "department": "Department of Computer Science and Engineering"
+      }
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+
+  <!-- Typography (matches portfolio editorial style, with offline fallbacks) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Modular Stylesheets -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/visualizers.css">
+  <link rel="stylesheet" href="css/presenter.css">
+  <link rel="stylesheet" href="css/premium.css">
+  <link rel="stylesheet" href="css/ui2.css">
+  <link rel="stylesheet" href="css/graphics.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary Navigation">
+      <div class="brand">
+        <img src="assets/logo.svg" alt="StrucMorph Logo" width="34" height="34">
+        <div>
+          <div class="brand-name">STRUCMORPH&reg;</div>
+          <div class="brand-tag">Interactive DSA Studio</div>
+        </div>
+        <button type="button" class="collapse-btn hide-sm" id="sidebar-collapse-btn" title="Collapse or expand sidebar" aria-label="Toggle sidebar width">
+          <svg class="icon-svg" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+        </button>
+      </div>
+
+      <nav class="nav-scroll">
+        <div class="nav-section">
+          <div class="nav-section-title">Overview</div>
+          <button type="button" class="nav-btn active" data-view="welcome">
+            <span class="nav-btn-label"><span class="nav-idx">00</span><span class="nav-text">Welcome Hub</span></span>
+          </button>
+          <button type="button" class="nav-btn" data-view="encyclopedia">
+            <span class="nav-btn-label"><span class="nav-idx">01</span><span class="nav-text">DSA Encyclopedia</span></span>
+            <span class="nav-count">All</span>
+          </button>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-section-title">Data Structures</div>
+          <button type="button" class="nav-btn" data-view="structures" data-ds="stack">
+            <span class="nav-btn-label"><span class="nav-idx">02</span><span class="nav-text">Linear (Stack/Queue/List)</span></span>
+            <span class="nav-count">3</span>
+          </button>
+          <button type="button" class="nav-btn" data-view="structures" data-ds="avl">
+            <span class="nav-btn-label"><span class="nav-idx">03</span><span class="nav-text">Trees (BST / AVL / Heap)</span></span>
+            <span class="nav-count">3</span>
+          </button>
+          <button type="button" class="nav-btn" data-view="structures" data-ds="hash">
+            <span class="nav-btn-label"><span class="nav-idx">04</span><span class="nav-text">Hash, Trie, LRU &amp; DSU</span></span>
+            <span class="nav-count">4</span>
+          </button>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-section-title">Algorithms</div>
+          <button type="button" class="nav-btn" data-view="sorting">
+            <span class="nav-btn-label"><span class="nav-idx">05</span><span class="nav-text">Sorting Studio</span></span>
+            <span class="nav-count">10</span>
+          </button>
+          <button type="button" class="nav-btn" data-view="graphs">
+            <span class="nav-btn-label"><span class="nav-idx">06</span><span class="nav-text">Graphs &amp; Max-Flow</span></span>
+            <span class="nav-count">7</span>
+          </button>
+          <button type="button" class="nav-btn" data-view="dp">
+            <span class="nav-btn-label"><span class="nav-idx">07</span><span class="nav-text">DP, Greedy &amp; Math</span></span>
+            <span class="nav-count">7</span>
+          </button>
+          <button type="button" class="nav-btn" data-view="strings">
+            <span class="nav-btn-label"><span class="nav-idx">08</span><span class="nav-text">Search, KMP &amp; N-Queens</span></span>
+            <span class="nav-count">3</span>
+          </button>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-section-title">Analysis &amp; Practice</div>
+          <button type="button" class="nav-btn" data-view="recurrence">
+            <span class="nav-btn-label"><span class="nav-idx">09</span><span class="nav-text">Recurrences &amp; Growth</span></span>
+          </button>
+          <button type="button" class="nav-btn" data-view="race">
+            <span class="nav-btn-label"><span class="nav-idx">10</span><span class="nav-text">Algorithm Race</span></span>
+          </button>
+          <button type="button" class="nav-btn" data-view="benchmark">
+            <span class="nav-btn-label"><span class="nav-idx">11</span><span class="nav-text">Benchmark Lab</span></span>
+          </button>
+          <button type="button" class="nav-btn" data-view="smart-city">
+            <span class="nav-btn-label"><span class="nav-idx">12</span><span class="nav-text">Dhaka Smart City</span></span>
+            <span class="nav-count">22</span>
+          </button>
+          <button type="button" class="nav-btn" data-view="quiz">
+            <span class="nav-btn-label"><span class="nav-idx">13</span><span class="nav-text">Step Quiz</span></span>
+          </button>
+          <button type="button" class="nav-btn" data-view="about">
+            <span class="nav-btn-label"><span class="nav-idx">14</span><span class="nav-text">About &amp; Developer</span></span>
+          </button>
+        </div>
+      </nav>
+
+      <div class="sidebar-foot">
+        <strong>MD Tanvir Ahmmed</strong><br>
+        CSE Department, BUBT<br>
+        <a href="https://tanvirahmmedcodes.vercel.app/" target="_blank" rel="noopener noreferrer" class="portfolio-link">Visit My Portfolio &rarr;</a>
+        <button type="button" class="btn btn-sm" style="margin-top:8px;width:100%;" data-open-tutorial>Quick Tutorial</button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="mobile-toggle" id="mobile-menu-btn" aria-label="Toggle Menu"><svg class="icon-svg" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+          <span class="topbar-kicker hide-sm">DSA LAB</span>
+          <h1 class="topbar-title" id="topbar-title">Welcome to StrucMorph</h1>
+          <nav class="topbar-nav" aria-label="Quick Navigation">
+            <button type="button" class="topbar-link" data-view="welcome">Home</button>
+            <button type="button" class="topbar-link" data-view="encyclopedia">Explore</button>
+            <button type="button" class="topbar-link" data-view="structures" data-ds="avl">Data Structures</button>
+            <button type="button" class="topbar-link" data-view="sorting">Algorithms</button>
+            <button type="button" class="topbar-link" data-view="graphs">Visualizer</button>
+            <button type="button" class="topbar-link" data-view="about">About</button>
+          </nav>
+        </div>
+        <div class="topbar-right">
+          <button type="button" class="search-trigger" data-open-cmd title="Quick Search (Ctrl+K)">
+            <svg class="icon-svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <span class="search-lbl">Search...</span>
+            <span class="kbd-hint hide-sm">Ctrl+K</span>
+          </button>
+          <div class="visit-badge" title="Total visits recorded">
+            <span class="visit-dot" aria-hidden="true"></span>
+            <span class="hide-sm">Visits:</span>
+            <strong id="visit-count">1</strong>
+          </div>
+          <button type="button" class="btn btn-sm hide-sm" data-open-tutorial>Tutorial</button>
+          <button type="button" class="btn btn-sm" id="btn-presenter" title="Toggle large projector-friendly classroom view">Presenter</button>
+          <button type="button" class="btn btn-sm" id="btn-theme" title="Switch White or Black mode">Black Mode</button>
+        </div>
+      </header>
+
+      <main class="content">
+
+        <div class="presenter-banner" id="presenter-banner" role="status">
+          <span><span class="presenter-dot"></span>CLASSROOM PRESENTER MODE ACTIVE - Sidebar &amp; distractions hidden for projection</span>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span>Shortcuts: Space Play/Pause &middot; &larr;/&rarr; Step &middot; T Theme</span>
+            <button type="button" class="btn btn-sm btn-danger" data-exit-presenter>Exit (Esc)</button>
+          </div>
+        </div>
+        <!-- 1. Welcome Hub -->
+        <section id="view-welcome" class="view-section active" aria-labelledby="hero-title">
+          <div class="hero-panel hero-split">
+            <div>
+              <div class="hero-kicker">STRUCMORPH // OPEN DSA STUDIO - BUBT CSE</div>
+              <h2 class="hero-heading" id="hero-title">Understand Algorithms.<br><span class="hl">See Every Step.</span> Master the Logic.</h2>
+              <p class="hero-copy">
+                An all-in-one visual Data Structures and Algorithms learning, teaching, and experimentation studio.
+                Enter custom inputs, trace live pseudocode line by line, compare runtimes, or simulate traffic closures across Dhaka city roads.
+              </p>
+              <div class="hero-actions">
+                <button type="button" class="btn btn-primary" data-view="encyclopedia">Start Learning</button>
+                <button type="button" class="btn" data-view="sorting">Explore Visualizer</button>
+                <button type="button" class="btn" data-open-cmd>Quick Search (Ctrl+K)</button>
+                <button type="button" class="btn" data-open-tutorial>Tutorial</button>
+              </div>
+            </div>
+            <div class="hero-viz-card" aria-label="Live sorting visualization preview">
+              <div class="hero-viz-head">
+                <span class="hero-viz-title">LIVE TRACE // BUBBLE PASS</span>
+                <button type="button" class="btn btn-sm" id="hero-viz-shuffle">Shuffle</button>
+              </div>
+              <div class="hero-viz-bars" id="hero-viz-bars"></div>
+              <div class="hero-mini-code" id="hero-viz-code"></div>
+              <div class="hero-viz-foot">
+                <span id="hero-viz-stat">Running pass...</span>
+                <span class="badge badge-green">LIVE</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-box">
+              <div class="kpi-val">10</div>
+              <div class="kpi-lbl">Data Structures</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-val">64</div>
+              <div class="kpi-lbl">Reference Topics</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-val">22</div>
+              <div class="kpi-lbl">Dhaka City Nodes</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-val">100%</div>
+              <div class="kpi-lbl">Custom Input Ready</div>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <article class="module-card">
+              <div class="lab-graphic"><svg viewBox="0 0 220 74" aria-hidden="true"><rect x="22" y="42" width="16" height="24" rx="2" fill="var(--accent)"/><rect x="46" y="24" width="16" height="42" rx="2" fill="var(--warn)"/><rect x="70" y="34" width="16" height="32" rx="2" fill="var(--danger)"/><rect x="94" y="16" width="16" height="50" rx="2" fill="var(--accent)"/><rect x="118" y="28" width="16" height="38" rx="2" fill="var(--accent-secondary)"/><rect x="142" y="12" width="16" height="54" rx="2" fill="var(--accent-alt)"/><rect x="166" y="22" width="16" height="44" rx="2" fill="var(--accent-alt)"/><rect x="190" y="10" width="16" height="56" rx="2" fill="var(--accent-alt)"/></svg></div>
+              <div class="module-card-kicker">Lab 01</div>
+              <h3>Sorting &amp; Call Stack</h3>
+              <p>Step through Bubble, Selection, Insertion, Shell, Merge, Quick (Lomuto &amp; Random), Heap, Counting, and Radix LSD with live metrics and recursion depth.</p>
+              <button type="button" class="btn btn-sm" data-view="sorting">Open Lab</button>
+            </article>
+            <article class="module-card">
+              <div class="lab-graphic"><svg viewBox="0 0 220 74" aria-hidden="true"><line x1="110" y1="18" x2="66" y2="50" stroke="var(--border-strong)" stroke-width="2"/><line x1="110" y1="18" x2="154" y2="50" stroke="var(--border-strong)" stroke-width="2"/><line x1="66" y1="50" x2="40" y2="62" stroke="var(--border-strong)" stroke-width="1.5"/><line x1="66" y1="50" x2="92" y2="62" stroke="var(--border-strong)" stroke-width="1.5"/><circle cx="110" cy="18" r="10" fill="var(--accent)"/><circle cx="66" cy="50" r="9" fill="var(--accent-secondary)"/><circle cx="154" cy="50" r="9" fill="var(--accent-alt)"/><circle cx="40" cy="62" r="5" fill="var(--text-muted)"/><circle cx="92" cy="62" r="5" fill="var(--text-muted)"/></svg></div>
+              <div class="module-card-kicker">Lab 02</div>
+              <h3>Data Structures</h3>
+              <p>Manipulate Arrays, Stacks, Queues, Linked Lists, BST, AVL Trees, Min-Heaps, Hash Tables, Disjoint Sets, and Tries with your own values.</p>
+              <button type="button" class="btn btn-sm" data-view="structures">Open Lab</button>
+            </article>
+            <article class="module-card">
+              <div class="lab-graphic"><svg viewBox="0 0 220 74" aria-hidden="true"><line x1="36" y1="40" x2="90" y2="18" stroke="var(--accent-alt)" stroke-width="3"/><line x1="90" y1="18" x2="146" y2="50" stroke="var(--accent-alt)" stroke-width="3"/><line x1="146" y1="50" x2="188" y2="24" stroke="var(--accent-alt)" stroke-width="3"/><line x1="36" y1="40" x2="94" y2="58" stroke="var(--border-strong)" stroke-width="1.8"/><line x1="94" y1="58" x2="146" y2="50" stroke="var(--border-strong)" stroke-width="1.8"/><line x1="90" y1="18" x2="188" y2="24" stroke="var(--border-strong)" stroke-width="1.5"/><circle cx="36" cy="40" r="8" fill="var(--accent)"/><circle cx="90" cy="18" r="7" fill="var(--accent-alt)"/><circle cx="94" cy="58" r="6" fill="var(--text-muted)"/><circle cx="146" cy="50" r="7" fill="var(--accent-alt)"/><circle cx="188" cy="24" r="8" fill="var(--warn)"/></svg></div>
+              <div class="module-card-kicker">Lab 03</div>
+              <h3>Graphs &amp; Max-Flow</h3>
+              <p>Run BFS, DFS, Dijkstra, Bellman-Ford (negative cycle detection), Kruskal, Prim, and Edmonds-Karp on standard textbook graph presets.</p>
+              <button type="button" class="btn btn-sm" data-view="graphs">Open Lab</button>
+            </article>
+            <article class="module-card">
+              <div class="lab-graphic"><svg viewBox="0 0 220 74" aria-hidden="true"><g fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.2"><rect x="48" y="12" width="30" height="16" rx="2"/><rect x="80" y="12" width="30" height="16" rx="2"/><rect x="112" y="12" width="30" height="16" rx="2"/><rect x="144" y="12" width="30" height="16" rx="2"/><rect x="48" y="30" width="30" height="16" rx="2"/><rect x="80" y="30" width="30" height="16" rx="2" fill="var(--accent-soft)" stroke="var(--accent)"/><rect x="112" y="30" width="30" height="16" rx="2"/><rect x="144" y="30" width="30" height="16" rx="2"/><rect x="48" y="48" width="30" height="16" rx="2"/><rect x="80" y="48" width="30" height="16" rx="2"/><rect x="112" y="48" width="30" height="16" rx="2" fill="var(--accent-soft)" stroke="var(--accent)"/><rect x="144" y="48" width="30" height="16" rx="2" fill="var(--green-soft)" stroke="var(--accent-alt)"/></g></svg></div>
+              <div class="module-card-kicker">Lab 04</div>
+              <h3>DP, Greedy &amp; Math</h3>
+              <p>Build 0/1 Knapsack, LCS, and Rod Cutting DP tables, schedule activities, run Fractional Knapsack, Kadane's algorithm, and Sieve of Eratosthenes.</p>
+              <button type="button" class="btn btn-sm" data-view="dp">Open Lab</button>
+            </article>
+            <article class="module-card">
+              <div class="lab-graphic"><svg viewBox="0 0 220 74" aria-hidden="true"><path d="M24 52 Q 66 10, 112 36 T 198 20" fill="none" stroke="var(--accent-alt)" stroke-width="3"/><path d="M24 52 Q 92 64, 150 48 T 198 20" fill="none" stroke="var(--danger)" stroke-width="2" stroke-dasharray="4 4"/><circle cx="24" cy="52" r="7" fill="var(--accent)"/><circle cx="112" cy="36" r="5" fill="var(--accent-alt)"/><circle cx="198" cy="20" r="7" fill="var(--accent)"/></svg></div>
+              <div class="module-card-kicker">Lab 05</div>
+              <h3>Dhaka Smart City</h3>
+              <p>Simulate shortest routes across 22 real Dhaka intersections and 28 roads. Trigger roadblocks, traffic jams, or reopening events live.</p>
+              <button type="button" class="btn btn-sm" data-view="smart-city">Open Lab</button>
+            </article>
+            <article class="module-card">
+              <div class="lab-graphic"><svg viewBox="0 0 220 74" aria-hidden="true"><rect x="20" y="16" width="120" height="12" rx="4" fill="var(--accent)"/><rect x="20" y="34" width="176" height="12" rx="4" fill="var(--accent-alt)"/><rect x="20" y="52" width="84" height="12" rx="4" fill="var(--accent-secondary)"/></svg></div>
+              <div class="module-card-kicker">Lab 06</div>
+              <h3>Race &amp; Benchmark</h3>
+              <p>Race two sorting algorithms on identical custom input or export real JavaScript runtime benchmark tables directly to CSV.</p>
+              <button type="button" class="btn btn-sm" data-view="benchmark">Open Lab</button>
+            </article>
+          </div>
+
+          <div class="home-section">
+            <div class="home-section-head">
+              <div>
+                <div class="section-kicker">Real-World Engineering</div>
+                <h3>Where These Concepts Power Actual Systems</h3>
+              </div>
+              <button type="button" class="btn btn-sm" data-view="smart-city">Open Dhaka Simulator</button>
+            </div>
+            <div class="grid-3">
+              <div class="card">
+                <div class="module-card-kicker">GPS &amp; Transit</div>
+                <h4 class="card-title" style="margin:6px 0;">Shortest-Path Navigation</h4>
+                <p style="margin:0;font-size:0.86rem;">Dijkstra and Edmonds-Karp power our 22-node Dhaka Smart City simulator for live routing and evacuation capacity.</p>
+              </div>
+              <div class="card">
+                <div class="module-card-kicker">Databases &amp; Caching</div>
+                <h4 class="card-title" style="margin:6px 0;">Indexing &amp; Eviction</h4>
+                <p style="margin:0;font-size:0.86rem;">B-Trees, Hash Tables, Bloom Filters, and O(1) LRU Caches keep production database queries fast under scale.</p>
+              </div>
+              <div class="card">
+                <div class="module-card-kicker">Search &amp; Compression</div>
+                <h4 class="card-title" style="margin:6px 0;">Autocomplete &amp; Coding</h4>
+                <p style="margin:0;font-size:0.86rem;">Tries drive instant prefix suggestions while KMP, Z Algorithm, and Huffman Coding process text and streams efficiently.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="home-cta-band">
+            <div>
+              <h3>Ready to teach or master DSA visually?</h3>
+              <p>Switch into classroom Presenter Mode for large-screen lectures, or jump straight into any of the 64 documented algorithms and data structures.</p>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-cta-inv" data-view="sorting">Launch Studio</button>
+              <button type="button" class="btn" style="background:transparent;color:var(--inverse-text);border-color:rgba(128,128,128,0.45);" data-view="quiz">Take Step Quiz</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. World DSA Encyclopedia -->
+        <section id="view-encyclopedia" class="view-section">
+          <div class="section-head">
+            <div>
+              <div class="section-kicker">01 // Complete Reference</div>
+              <h2>World DSA Encyclopedia</h2>
+              <p>Search core data structures and algorithms with pseudocode, time/space complexity, and real-world applications.</p>
+            </div>
+            <span class="tag tag-cobalt" id="enc-count">Loading...</span>
+          </div>
+
+          <div class="card" style="padding:12px 16px;margin-bottom:14px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+            <span class="mono" style="font-size:0.78rem;font-weight:700;color:var(--text);" data-progress-label>0 / 64 completed (0%)</span>
+            <div style="flex:1;min-width:160px;height:8px;border-radius:999px;background:var(--bg-subtle);border:1px solid var(--border);overflow:hidden;">
+              <div data-progress-fill style="height:100%;width:0%;background:linear-gradient(90deg,var(--accent),var(--accent-alt));transition:width 0.25s ease;"></div>
+            </div>
+          </div>
+          <div class="controls-bar">
+            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm is-on" data-enc-kind="all">All</button>
+              <button type="button" class="btn btn-sm" data-enc-kind="ds">Data Structures</button>
+              <button type="button" class="btn btn-sm" data-enc-kind="alg">Algorithms</button>
+            </div>
+            <div class="field" style="flex:1;min-width:220px;">
+              <label for="enc-search">Search topic, complexity, or use case</label>
+              <input type="text" id="enc-search" placeholder="e.g. Dijkstra, AVL, O(n log n), caching">
+            </div>
+            <div class="field">
+              <label for="enc-category">Category</label>
+              <select id="enc-category"></select>
+            </div>
+            <div class="field">
+              <label for="enc-level">Difficulty</label>
+              <select id="enc-level">
+                <option value="All">All Levels</option>
+                <option value="Beginner">Beginner</option>
+                <option value="Intermediate">Intermediate</option>
+                <option value="Advanced">Advanced</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="enc-recent" style="display:none;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:14px;"></div>
+          <div class="grid-3" id="enc-grid"></div>
+        </section>
+
+        <!-- 3. Sorting Studio -->
+        <section id="view-sorting" class="view-section">
+          <div class="section-head">
+            <div>
+              <div class="section-kicker">02 // Comparison &amp; Linear Sorts</div>
+              <h2>Sorting Visualizer</h2>
+              <p>Enter comma-separated integers or pick a preset, then inspect every comparison, swap, pseudocode line, and call frame.</p>
+            </div>
+          </div>
+
+          <div class="controls-bar">
+            <div class="field">
+              <label for="sort-alg">Algorithm</label>
+              <select id="sort-alg"></select>
+            </div>
+            <div class="field">
+              <label for="sort-preset">Dataset Preset</label>
+              <select id="sort-preset">
+                <option value="random">Random (12)</option>
+                <option value="nearly">Nearly Sorted</option>
+                <option value="reversed">Reverse Sorted</option>
+                <option value="duplicates">Many Duplicates</option>
+                <option value="small">Small Classroom (8)</option>
+              </select>
+            </div>
+            <div class="field" style="flex:1;min-width:200px;">
+              <label for="sort-input">Custom Numbers (comma separated)</label>
+              <input type="text" id="sort-input" value="42, 17, 8, 99, 23, 56, 4, 67, 15, 31">
+            </div>
+            <button type="button" class="btn" id="sort-gen">Generate</button>
+            <button type="button" class="btn btn-sound" id="btn-sound" title="Toggle Web Audio tones during sorting">Sound Off</button>
+            <button type="button" class="btn" id="sort-share" title="Copy shareable link with your current numbers">Share Link</button>
+            <button type="button" class="btn btn-primary" id="sort-run">Visualize</button>
+          </div>
+
+          <div class="metrics-row" id="sort-metrics"></div>
+          <div id="sort-meta" class="note-box" style="margin-bottom:14px;"></div>
+
+          <div class="card viz-elevated" style="margin-bottom:14px;">
+            <div class="bars-stage" id="sort-stage"></div>
+            <div class="legend-row">
+              <span><i class="swatch" style="background:var(--accent)"></i>Active / Default</span>
+              <span><i class="swatch" style="background:var(--warn)"></i>Comparing</span>
+              <span><i class="swatch" style="background:var(--danger)"></i>Swapping / Write</span>
+              <span><i class="swatch" style="background:var(--accent-alt)"></i>Sorted</span>
+            </div>
+            <div class="playback-bar" id="sort-controls" style="margin-top:12px;"></div>
+            <div class="note-box" id="sort-narration" style="margin-top:10px;">Press Visualize to begin tracing.</div>
+            <div class="shortcut-strip"><span class="shortcut-chip">Space Play/Pause</span><span class="shortcut-chip">&larr;/&rarr; Step</span><span class="shortcut-chip">P Presenter</span><span class="shortcut-chip">T White/Black</span><span class="shortcut-chip">Ctrl+K Search</span></div>
+          </div>
+
+          <div class="split-grid">
+            <div class="card">
+              <h3 style="margin-bottom:10px;">Synchronized Pseudocode</h3>
+              <div class="pseudo-box" id="sort-pseudo"></div>
+            </div>
+            <div class="card">
+              <h3 style="margin-bottom:10px;">Recursion / Execution Stack</h3>
+              <div class="call-stack-box" id="sort-stack">No active recursive frames yet.</div>
+              <h3 style="margin:14px 0 8px;">Live Variable Watch</h3>
+              <div class="table-wrap" id="sort-watch"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Data Structures Studio -->
+        <section id="view-structures" class="view-section">
+          <div class="section-head">
+            <div>
+              <div class="section-kicker">03 // Memory &amp; Trees</div>
+              <h2>Data Structures Studio</h2>
+              <p>Insert, search, and delete custom values across linear, tree, heap, hash, disjoint-set, and trie structures.</p>
+            </div>
+          </div>
+
+          <div class="controls-bar">
+            <div class="field">
+              <label for="ds-type">Structure</label>
+              <select id="ds-type">
+                <optgroup label="Linear Structures">
+                  <option value="stack">Stack (LIFO)</option>
+                  <option value="queue">Queue (FIFO)</option>
+                  <option value="linked">Doubly Linked List</option>
+                </optgroup>
+                <optgroup label="Trees &amp; Heaps">
+                  <option value="bst">Binary Search Tree (BST)</option>
+                  <option value="avl">AVL Tree (Self-Balancing)</option>
+                  <option value="heap">Max-Heap (Priority Queue)</option>
+                </optgroup>
+                <optgroup label="Hashing, Cache &amp; Advanced">
+                  <option value="hash">Hash Table (Chaining, m=7)</option>
+                  <option value="trie">Trie (Prefix Tree)</option>
+                  <option value="lru">LRU Cache (Cap 4, k:v)</option>
+                  <option value="dsu">Disjoint Set (Union-Find)</option>
+                </optgroup>
+              </select>
+            </div>
+            <div class="field" style="flex:1;min-width:180px;">
+              <label for="ds-val">Value (number, word, or pair like 1,2 for DSU)</label>
+              <input type="text" id="ds-val" placeholder="e.g. 42 or cat">
+            </div>
+            <button type="button" class="btn btn-primary" id="ds-insert">Insert / Push / Union</button>
+            <button type="button" class="btn" id="ds-remove">Remove / Pop / Dequeue</button>
+          </div>
+
+          <div class="note-box" id="ds-info" style="margin-bottom:14px;"></div>
+
+          <div class="split-grid">
+            <div class="card">
+              <h3 style="margin-bottom:10px;">Live Memory View</h3>
+              <div id="ds-stage" style="min-height:240px;"></div>
+            </div>
+            <div class="card">
+              <h3 style="margin-bottom:10px;">Operation Log</h3>
+              <div id="ds-log" class="call-stack-box" style="min-height:240px;"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. Graphs & Max-Flow Studio -->
+        <section id="view-graphs" class="view-section">
+          <div class="section-head">
+            <div>
+              <div class="section-kicker">04 // Networks &amp; Flows</div>
+              <h2>Graph &amp; Max-Flow Studio</h2>
+              <p>Inspect traversals, shortest paths, minimum spanning trees, negative cycles, and residual flow networks.</p>
+            </div>
+          </div>
+
+          <div class="controls-bar">
+            <div class="field">
+              <label for="graph-preset">Graph Preset</label>
+              <select id="graph-preset"></select>
+            </div>
+            <div class="field">
+              <label for="graph-alg">Algorithm</label>
+              <select id="graph-alg">
+                <option value="bfs">BFS (Breadth-First Search)</option>
+                <option value="dfs">DFS (Depth-First Search)</option>
+                <option value="dijkstra">Dijkstra's Shortest Path</option>
+                <option value="bellman_ford">Bellman-Ford (Neg. Cycles)</option>
+                <option value="kruskal">Kruskal's MST</option>
+                <option value="prim">Prim's MST</option>
+                <option value="max_flow">Edmonds-Karp Max-Flow</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="graph-src">Source</label>
+              <select id="graph-src"></select>
+            </div>
+            <div class="field">
+              <label for="graph-dst">Sink / Target</label>
+              <select id="graph-dst"></select>
+            </div>
+            <button type="button" class="btn" id="graph-export-svg" title="Download vector diagram for slides">Export SVG</button>
+            <button type="button" class="btn btn-primary" id="graph-run">Run Trace</button>
+          </div>
+
+          <div class="card viz-elevated" style="margin-bottom:14px;">
+            <div class="svg-stage" id="graph-svg-wrap"></div>
+            <div class="playback-bar" id="graph-controls" style="margin-top:12px;"></div>
+            <div class="note-box" id="graph-narration" style="margin-top:10px;">Select a preset and click Run Trace.</div>
+          </div>
+
+          <div class="split-grid">
+            <div class="card">
+              <h3 style="margin-bottom:10px;">Pseudocode</h3>
+              <div class="pseudo-box" id="graph-pseudo"></div>
+            </div>
+            <div class="card">
+              <h3 style="margin-bottom:10px;">State / Distance Table</h3>
+              <div class="table-wrap" id="graph-dist-table"></div>
+            </div>
+          </div>
+
+          <details class="card" style="margin-top:14px;">
+            <summary style="cursor:pointer;font-family:var(--font-display);font-weight:700;font-size:1rem;color:var(--accent);">+ Custom Graph Builder (Click Canvas to Add Nodes &amp; Load Into Studio)</summary>
+            <div class="controls-bar" style="margin-top:12px;">
+              <div class="field"><label for="gb-u">From</label><select id="gb-u"></select></div>
+              <div class="field"><label for="gb-v">To</label><select id="gb-v"></select></div>
+              <div class="field"><label for="gb-w">Weight</label><input type="number" id="gb-w" value="4" style="width:76px;"></div>
+              <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.82rem;cursor:pointer;padding-bottom:8px;">
+                <input type="checkbox" id="gb-directed"> Directed
+              </label>
+              <button type="button" class="btn" id="gb-add-edge">Add Edge</button>
+              <button type="button" class="btn" id="gb-clear">Clear</button>
+              <button type="button" class="btn btn-primary" id="gb-load">Load into Studio</button>
+            </div>
+            <div class="svg-stage" id="gb-svg-wrap" style="min-height:220px;"></div>
+            <div class="note-box" id="gb-status" style="margin-top:10px;">Click anywhere on the canvas to place a new node.</div>
+          </details>
+        </section>
+
+        <!-- 6. DP, Greedy & Math Lab -->
+        <section id="view-dp" class="view-section">
+          <div class="section-head">
+            <div>
+              <div class="section-kicker">05 // Optimization &amp; Number Theory</div>
+              <h2>DP, Greedy &amp; Math Lab</h2>
+              <p>Solve classic Dynamic Programming tables, Greedy selection problems, Kadane's subarray, and Sieve of Eratosthenes with custom input.</p>
+            </div>
+          </div>
+
+          <div class="controls-bar">
+            <div class="field">
+              <label for="dp-mode">Problem</label>
+              <select id="dp-mode">
+                <option value="knapsack">0/1 Knapsack (DP)</option>
+                <option value="lcs">Longest Common Subsequence (DP)</option>
+                <option value="rod">Rod Cutting (DP)</option>
+                <option value="coin">Coin Change (DP)</option>
+                <option value="lis">Longest Increasing Subsequence (DP)</option>
+                <option value="activity">Activity Selection (Greedy)</option>
+                <option value="frac_knap">Fractional Knapsack (Greedy)</option>
+                <option value="kadane">Kadane's Max Subarray</option>
+                <option value="sieve">Sieve of Eratosthenes</option>
+              </select>
+            </div>
+            <div id="dp-inputs" style="display:flex;flex-wrap:wrap;gap:10px;flex:1;"></div>
+            <button type="button" class="btn btn-primary" id="dp-run">Compute</button>
+          </div>
+
+          <div class="card">
+            <div id="dp-stage"></div>
+            <div class="note-box" id="dp-note" style="margin-top:12px;"></div>
+          </div>
+        </section>
+
+        <!-- 7. Strings, Search & Backtracking -->
+        <section id="view-strings" class="view-section">
+          <div class="section-head">
+            <div>
+              <div class="section-kicker">06 // Search, Strings &amp; Backtracking</div>
+              <h2>Searching, KMP &amp; N-Queens</h2>
+              <p>Trace Binary Search boundaries, Knuth-Morris-Pratt LPS prefix tables, and N-Queens backtracking solutions.</p>
+            </div>
+          </div>
+
+          <div class="controls-bar">
+            <div class="field">
+              <label for="str-mode">Algorithm</label>
+              <select id="str-mode">
+                <option value="binary">Binary Search</option>
+                <option value="jump">Jump Search</option>
+                <option value="rabin">Rabin-Karp Rolling Hash</option>
+                <option value="kmp">KMP Pattern Matching</option>
+                <option value="nqueens">N-Queens Backtracking</option>
+              </select>
+            </div>
+            <div id="str-inputs" style="display:flex;flex-wrap:wrap;gap:10px;flex:1;"></div>
+            <button type="button" class="btn btn-primary" id="str-run">Trace</button>
+          </div>
+
+          <div class="card">
+            <div id="str-stage"></div>
+            <div class="note-box" id="str-note" style="margin-top:12px;"></div>
+          </div>
+        </section>
+
+        <!-- 8. Recurrences & Growth Chart -->
+        <section id="view-recurrence" class="view-section">
+          <div class="section-head">
+            <div>
+              <div class="section-kicker">07 // Asymptotic Analysis</div>
+              <h2>Recurrences &amp; Growth Chart</h2>
+              <p>Apply the Master Theorem to T(n) = aT(n/b) + n^d, inspect the recursion tree, and compare asymptotic growth curves.</p>
+            </div>
+          </div>
+
+          <div class="controls-bar">
+            <div class="field">
+              <label for="rec-a">Subproblems (a)</label>
+              <input type="number" id="rec-a" value="2" min="1" max="16" style="width:90px;">
+            </div>
+            <div class="field">
+              <label for="rec-b">Division Factor (b)</label>
+              <input type="number" id="rec-b" value="2" min="2" max="16" style="width:90px;">
+            </div>
+            <div class="field">
+              <label for="rec-d">Work Exponent (d)</label>
+              <input type="number" id="rec-d" value="1" min="0" max="5" step="0.5" style="width:90px;">
+            </div>
+            <button type="button" class="btn btn-primary" id="rec-solve">Solve Recurrence</button>
+          </div>
+
+          <div class="note-box" id="rec-output" style="margin-bottom:14px;"></div>
+
+          <div class="split-grid">
+            <div class="card">
+              <h3 style="margin-bottom:10px;">Recursion Tree Preview</h3>
+              <div class="svg-stage" id="rec-tree-svg"></div>
+            </div>
+            <div class="card">
+              <h3 style="margin-bottom:10px;">Asymptotic Growth Curves</h3>
+              <canvas id="growth-canvas" width="520" height="300" style="width:100%;height:auto;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--bg-subtle);"></canvas>
+            </div>
+          </div>
+        </section>
+
+        <!-- 9. Algorithm Race -->
+        <section id="view-race" class="view-section">
+          <div class="section-head">
+            <div>
+              <div class="section-kicker">08 // Side-by-Side Comparison</div>
+              <h2>Head-to-Head Algorithm Race</h2>
+              <p>Run two sorting algorithms simultaneously on identical input to compare comparisons, writes, and step counts.</p>
+            </div>
+          </div>
+
+          <div class="controls-bar">
+            <div class="field">
+              <label for="race-alg-a">Algorithm A</label>
+              <select id="race-alg-a"></select>
+            </div>
+            <div class="field">
+              <label for="race-alg-b">Algorithm B</label>
+              <select id="race-alg-b"></select>
+            </div>
+            <div class="field">
+              <label for="race-alg-c">Algorithm C</label>
+              <select id="race-alg-c"></select>
+            </div>
+            <div class="field" style="flex:1;min-width:190px;">
+              <label for="race-input">Shared Custom Input</label>
+              <input type="text" id="race-input" value="65, 22, 91, 14, 48, 37, 83, 5, 52, 29, 76, 18">
+            </div>
+            <button type="button" class="btn" id="race-rand">Randomize</button>
+            <button type="button" class="btn btn-primary" id="race-start">Start Race</button>
+          </div>
+
+          <div class="note-box" id="race-banner" style="margin-bottom:14px;">Configure both lanes and start the race.</div>
+
+          <div class="grid-3">
+            <div class="card viz-elevated">
+              <div class="metrics-row" id="race-stats-a"></div>
+              <div class="bars-stage" id="race-stage-a" style="height:220px;"></div>
+            </div>
+            <div class="card viz-elevated">
+              <div class="metrics-row" id="race-stats-b"></div>
+              <div class="bars-stage" id="race-stage-b" style="height:220px;"></div>
+            </div>
+            <div class="card viz-elevated">
+              <div class="metrics-row" id="race-stats-c"></div>
+              <div class="bars-stage" id="race-stage-c" style="height:220px;"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 10. Benchmark Lab -->
+        <section id="view-benchmark" class="view-section">
+          <div class="section-head">
+            <div>
+              <div class="section-kicker">09 // Runtime Telemetry</div>
+              <h2>Benchmark &amp; Stress Lab</h2>
+              <p>Measure real wall-clock execution time, comparisons, and writes across input distributions and export results as CSV.</p>
+            </div>
+          </div>
+
+          <div class="controls-bar">
+            <div class="field">
+              <label for="bench-dist">Distribution</label>
+              <select id="bench-dist">
+                <option value="random">Random</option>
+                <option value="sorted">Already Sorted</option>
+                <option value="reversed">Reverse Sorted</option>
+                <option value="nearly">Nearly Sorted</option>
+                <option value="duplicates">High Duplicates</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="bench-size">Array Size (n)</label>
+              <select id="bench-size">
+                <option value="100">100</option>
+                <option value="300" selected>300</option>
+                <option value="600">600</option>
+                <option value="1000">1,000</option>
+              </select>
+            </div>
+            <button type="button" class="btn btn-primary" id="bench-run">Run Benchmark</button>
+            <button type="button" class="btn" id="bench-csv">Export CSV</button>
+          </div>
+
+          <div class="note-box" id="bench-note" style="margin-bottom:14px;">Click Run Benchmark to collect timing metrics in your browser.</div>
+          <div class="card">
+            <div class="table-wrap" id="bench-table"></div>
+          </div>
+        </section>
+
+        <!-- 11. Dhaka Smart City Simulator -->
+        <section id="view-smart-city" class="view-section">
+          <div class="section-head">
+            <div>
+              <div class="section-kicker">10 // Real-World Graph Routing</div>
+              <h2>Dhaka Smart City Simulator</h2>
+              <p>Compute optimal routes across 22 Dhaka intersections and 28 road segments while simulating traffic jams and road closures.</p>
+            </div>
+          </div>
+
+          <div class="controls-bar">
+            <div class="field">
+              <label for="city-src">From</label>
+              <select id="city-src"></select>
+            </div>
+            <div class="field">
+              <label for="city-dst">To</label>
+              <select id="city-dst"></select>
+            </div>
+            <div class="field">
+              <label for="city-road">Road Segment</label>
+              <select id="city-road"></select>
+            </div>
+            <div class="field">
+              <label for="city-action">Event</label>
+              <select id="city-action">
+                <option value="jam">Heavy Traffic (x2.5)</option>
+                <option value="close">Close Road</option>
+                <option value="open">Reopen Normal</option>
+              </select>
+            </div>
+            <button type="button" class="btn btn-primary" id="city-apply">Apply Event</button>
+            <button type="button" class="btn" id="city-export-svg" title="Download Dhaka map SVG">Export SVG</button>
+            <button type="button" class="btn" id="city-reset">Reset City</button>
+          </div>
+
+          <div class="card viz-elevated" style="margin-bottom:14px;">
+            <div class="svg-stage" id="city-svg-wrap" style="min-height:360px;"></div>
+          </div>
+          <div class="note-box" id="city-report">Select source and destination to compute the shortest route.</div>
+        </section>
+
+        <!-- 12. Quiz -->
+        <section id="view-quiz" class="view-section">
+          <div class="section-head">
+            <div>
+              <div class="section-kicker">11 // Interactive Practice</div>
+              <h2>Predict-the-Next-Step Quiz</h2>
+              <p>Test conceptual intuition on sorting passes, tree properties, graph algorithms, DP, and asymptotic complexity.</p>
+            </div>
+            <button type="button" class="btn btn-primary" id="quiz-new">New Question</button>
+          </div>
+          <div class="card" id="quiz-stage"></div>
+        </section>
+
+
+        <!-- 14. About & Developer -->
+        <section id="view-about" class="view-section">
+          <div class="section-head">
+            <div>
+              <div class="section-kicker">14 // Platform &amp; Author</div>
+              <h2>About StrucMorph</h2>
+              <p>An independent, open-source interactive Data Structures and Algorithms studio built for classrooms, self-learners, and technical interview prep.</p>
+            </div>
+          </div>
+          <div class="split-grid">
+            <div class="card">
+              <h3 class="card-title" style="margin-bottom:10px;">Developer</h3>
+              <p style="margin:0 0 8px;"><strong>MD Tanvir Ahmmed</strong></p>
+              <p style="margin:0 0 12px;">CSE Department, Bangladesh University of Business &amp; Technology (BUBT), Dhaka, Bangladesh.</p>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <a class="btn btn-primary" href="https://tanvirahmmedcodes.vercel.app/" target="_blank" rel="noopener noreferrer">Visit My Portfolio</a>
+                <a class="btn" href="https://github.com/TanvirAhmmedCodes/StrucMorph" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+                <button type="button" class="btn" data-view="encyclopedia">Browse 64 Topics</button>
+              </div>
+            </div>
+            <div class="card">
+              <h3 class="card-title" style="margin-bottom:10px;">Engineering Notes</h3>
+              <ul style="margin:0;padding-left:18px;color:var(--text-secondary);line-height:1.8;">
+                <li>Zero-build modular architecture with full offline <code>file://</code> support.</li>
+                <li>Dual high-contrast White Mode and Black Mode plus classroom Presenter Mode.</li>
+                <li>Privacy-friendly visit counter with <code>localStorage</code> persistence.</li>
+                <li>SEO-ready structure with JSON-LD schema, Open Graph, <code>sitemap.xml</code>, and <code>robots.txt</code>.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="mega-footer">
+          <div class="footer-grid">
+            <div class="footer-col">
+              <div style="display:flex;align-items:center;gap:9px;margin-bottom:10px;">
+                <img src="assets/logo.svg" alt="StrucMorph Logo" width="28" height="28" style="border-radius:6px;">
+                <strong style="font-family:var(--font-display);font-size:1rem;">STRUCMORPH&reg;</strong>
+              </div>
+              <p style="margin:0;font-size:0.82rem;line-height:1.6;max-width:290px;">
+                An open, interactive Data Structures and Algorithms studio for visual learning, classroom teaching, custom experimentation, and runtime benchmarking.
+              </p>
+            </div>
+            <div class="footer-col">
+              <h4>Data Structures</h4>
+              <button type="button" data-view="structures" data-ds="stack">Linear Structures</button>
+              <button type="button" data-view="structures" data-ds="avl">BST, AVL &amp; Heap</button>
+              <button type="button" data-view="structures" data-ds="hash">Hash Table &amp; Trie</button>
+              <button type="button" data-view="structures" data-ds="lru">LRU Cache &amp; DSU</button>
+            </div>
+            <div class="footer-col">
+              <h4>Algorithms &amp; Labs</h4>
+              <button type="button" data-view="sorting">Sorting Studio (10)</button>
+              <button type="button" data-view="graphs">Graphs &amp; Max-Flow</button>
+              <button type="button" data-view="dp">DP, Greedy &amp; Math</button>
+              <button type="button" data-view="smart-city">Dhaka Smart City</button>
+            </div>
+            <div class="footer-col">
+              <h4>Developer &amp; Links</h4>
+              <button type="button" data-view="about">About StrucMorph</button>
+              <button type="button" data-view="encyclopedia">64-Topic Encyclopedia</button>
+              <button type="button" data-open-tutorial>Quick Tutorial</button>
+              <a href="https://github.com/TanvirAhmmedCodes/StrucMorph" target="_blank" rel="noopener noreferrer">GitHub Source &rarr;</a>
+              <a href="https://tanvirahmmedcodes.vercel.app/" target="_blank" rel="noopener noreferrer">Visit My Portfolio &rarr;</a>
+            </div>
+          </div>
+          <div class="footer-bottom">
+            <div>&copy; 2026 <strong>MD Tanvir Ahmmed</strong> &middot; TANVIR. All rights reserved.</div>
+            <div>CSE Department, Bangladesh University of Business &amp; Technology (BUBT)</div>
+          </div>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <!-- Encyclopedia Detail Modal -->
+  <div class="modal-backdrop" id="enc-modal" role="dialog" aria-modal="true" aria-label="Algorithm Details">
+    <div class="modal-dialog">
+      <div style="display:flex;justify-content:flex-end;margin-bottom:8px;">
+        <button type="button" class="btn btn-sm" id="enc-modal-close">Close</button>
+      </div>
+      <div id="enc-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Tutorial Modal -->
+  <div class="modal-backdrop" id="tutorial-modal" role="dialog" aria-modal="true" aria-label="StrucMorph Tutorial">
+    <div class="modal-dialog">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h2>Quick Tutorial - Using StrucMorph in Class</h2>
+        <button type="button" class="btn btn-sm" id="tutorial-close">Close</button>
+      </div>
+      <div style="display:grid;gap:12px;color:var(--text-secondary);font-size:14px;">
+        <p><strong>1. Custom Inputs:</strong> Every major lab lets you type your own integers, strings, or graph pairs so faculty can walk through exact exam examples live.</p>
+        <p><strong>2. Step Playback &amp; Pseudocode:</strong> Use Play, Pause, Step Forward, Step Back, and the speed slider to synchronize visual state changes with the highlighted pseudocode line.</p>
+        <p><strong>3. Presenter Mode:</strong> Click <strong>Presenter Mode</strong> in the top bar for enlarged typography, cleaner projector contrast, and distraction-free teaching.</p>
+        <p><strong>4. Offline &amp; Direct Open:</strong> StrucMorph runs completely in the browser with zero build step. Double-click <code>index.html</code> directly or deploy directly to GitHub Pages.</p>
+        <p><strong>5. Visit Counter:</strong> Tracks local sessions via <code>localStorage</code> and syncs globally when online.</p>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Global Command Palette (Ctrl+K) -->
+  <div class="modal-backdrop" id="cmd-modal" role="dialog" aria-modal="true" aria-label="Quick Search">
+    <div class="modal-dialog cmd-dialog">
+      <div class="cmd-head">
+        <svg class="icon-svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="cmd-input" placeholder="Search 64 topics, data structures, algorithms, or actions...">
+        <button type="button" class="btn btn-sm" id="cmd-close">Esc</button>
+      </div>
+      <div class="cmd-list" id="cmd-list"></div>
+      <div class="cmd-foot">
+        <span>&uarr;&darr; Navigate &middot; Enter Open &middot; Esc Close</span>
+        <span>StrucMorph Command</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Core Runtime (ordered classic scripts for full file:// and HTTP compatibility) -->
+  <script defer src="js/core/namespace.js"></script>
+  <script defer src="js/core/router.js"></script>
+  <script defer src="js/core/shortcuts.js"></script>
+  <script defer src="js/core/progress.js"></script>
+  <script defer src="js/core/theme.js"></script>
+  <script defer src="js/core/visit-counter.js"></script>
+  <script defer src="js/core/pseudocode.js"></script>
+  <script defer src="js/core/player.js"></script>
+
+  <!-- Data Layer -->
+  <script defer src="data/graphs/presets.js"></script>
+  <script defer src="data/graphs/dhaka-network.js"></script>
+  <script defer src="data/catalog/linear-and-trees.js"></script>
+  <script defer src="data/catalog/sorting-and-search.js"></script>
+  <script defer src="data/catalog/graphs-dp-math.js"></script>
+  <script defer src="data/catalog/advanced-algorithms.js"></script>
+  <script defer src="data/quizzes/question-bank.js"></script>
+
+  <!-- Pure Algorithm Engines -->
+  <script defer src="js/algorithms/sorting/registry.js"></script>
+  <script defer src="js/algorithms/sorting/quadratic.js"></script>
+  <script defer src="js/algorithms/sorting/divide-conquer.js"></script>
+  <script defer src="js/algorithms/sorting/linear-time.js"></script>
+  <script defer src="js/algorithms/structures/linear.js"></script>
+  <script defer src="js/algorithms/structures/trees.js"></script>
+  <script defer src="js/algorithms/structures/advanced.js"></script>
+  <script defer src="js/algorithms/graphs/traversal.js"></script>
+  <script defer src="js/algorithms/graphs/shortest-path.js"></script>
+  <script defer src="js/algorithms/graphs/mst.js"></script>
+  <script defer src="js/algorithms/graphs/max-flow.js"></script>
+  <script defer src="js/algorithms/dp/knapsack-01.js"></script>
+  <script defer src="js/algorithms/dp/lcs.js"></script>
+  <script defer src="js/algorithms/dp/rod-cutting.js"></script>
+  <script defer src="js/algorithms/greedy/activity-selection.js"></script>
+  <script defer src="js/algorithms/greedy/fractional-knapsack.js"></script>
+  <script defer src="js/algorithms/dc-math/kadane.js"></script>
+  <script defer src="js/algorithms/dc-math/sieve.js"></script>
+  <script defer src="js/algorithms/search-strings/binary-search.js"></script>
+  <script defer src="js/algorithms/search-strings/kmp.js"></script>
+  <script defer src="js/algorithms/search-strings/n-queens.js"></script>
+
+  <!-- UI View Controllers -->
+  <script defer src="js/modules/sorting-view.js"></script>
+  <script defer src="js/modules/structures-view.js"></script>
+  <script defer src="js/modules/graphs-view.js"></script>
+  <script defer src="js/modules/graph-builder.js"></script>
+  <script defer src="js/modules/dp-greedy-view.js"></script>
+  <script defer src="js/modules/strings-view.js"></script>
+  <script defer src="js/modules/recurrence-view.js"></script>
+  <script defer src="js/modules/race-view.js"></script>
+  <script defer src="js/modules/benchmark-view.js"></script>
+  <script defer src="js/modules/smart-city-view.js"></script>
+  <script defer src="js/modules/quiz-view.js"></script>
+  <script defer src="js/modules/encyclopedia-view.js"></script>
+  <script defer src="js/modules/tutorial-modal.js"></script>
+  <script defer src="js/modules/command-palette.js"></script>
+  <script defer src="js/modules/hero-canvas.js"></script>
+
+  <!-- Application Bootstrap -->
+  <script defer src="js/app.js"></script>
+</body>
+</html>
